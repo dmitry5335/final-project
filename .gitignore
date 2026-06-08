@@ -1,0 +1,27 @@
+# ---- Python / Django ----
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.env
+.venv/
+venv/
+env/
+
+# Собираемая статика и загруженные пользователем медиа
+backend/staticfiles/
+backend/media/
+
+# ---- Node / React (Vite) ----
+node_modules/
+frontend/frontend/node_modules/
+dist/
+frontend/frontend/dist/
+*.log
+npm-debug.log*
+
+# ---- IDE / ОС ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
