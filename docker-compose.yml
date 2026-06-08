@@ -28,9 +28,9 @@ services:
       - DB_PASSWORD=recipe_password
       - DB_HOST=db
       - DB_PORT=5432
-      # Сюда впишем IP сервера после покупки (через запятую можно несколько)
-      - DJANGO_ALLOWED_HOSTS=web,localhost,127.0.0.1
-      - DJANGO_CSRF_TRUSTED=http://localhost,http://127.0.0.1
+      # IP сервера друга, где разворачиваем проект
+      - DJANGO_ALLOWED_HOSTS=web,localhost,127.0.0.1,31.129.106.22
+      - DJANGO_CSRF_TRUSTED=http://localhost,http://127.0.0.1,http://31.129.106.22:8080
     depends_on:
       - db
 
@@ -44,7 +44,9 @@ services:
     container_name: recipe_nginx_gateway
     restart: always
     ports:
-      - "80:80"
+      # Левое число — порт на сервере (80 у друга занят, берём 8080).
+      # Сайт будет доступен по http://31.129.106.22:8080
+      - "8080:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./backend/media:/app/media:ro   
