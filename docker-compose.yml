@@ -14,17 +14,23 @@ services:
     build: ./backend
     container_name: recipe_django_api
     restart: always
-    command: gunicorn final_project.wsgi:application --bind 0.0.0.0:8000
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn final_project.wsgi:application --bind 0.0.0.0:8000"
     volumes:
-      - ./backend:/app              
-      - ./backend/media:/app/media    
-      - static_volume:/app/static     
+      - ./backend:/app
+      - ./backend/media:/app/media
+      - static_volume:/app/static
     environment:
       - DB_NAME=recipe_db
       - DB_USER=recipe_user
       - DB_PASSWORD=recipe_password
       - DB_HOST=db
       - DB_PORT=5432
+      # Сюда впишем IP сервера после покупки (через запятую можно несколько)
+      - DJANGO_ALLOWED_HOSTS=web,localhost,127.0.0.1
+      - DJANGO_CSRF_TRUSTED=http://localhost,http://127.0.0.1
     depends_on:
       - db
 

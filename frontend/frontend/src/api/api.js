@@ -1,8 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-    // ИСПРАВЛЕНО: Убираем явный IP и порт 8000. Запросы пойдут через Nginx шлюз.
-    baseURL: "http://localhost/api",
+    // Относительный путь: браузер сам подставит адрес сайта (localhost или IP сервера),
+    // а запрос /api уйдёт через Nginx-шлюз в Django. Работает и локально, и на сервере.
+    baseURL: "/api",
 
     withCredentials: true,
 

@@ -26,7 +26,8 @@ SECRET_KEY = 'django-insecure--=x4ptib-#f8#mr3&tur*r#o=7-zo@2_n@i7(k6lf1tgg@=&eq
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['web', 'localhost', '127.0.0.1']
+# Хосты берём из переменной окружения (через запятую). На сервере туда впишем IP/домен.
+ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'web,localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -153,6 +154,11 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
+
+# Добавляем адрес сервера из переменной окружения (например http://123.45.67.89)
+_csrf_extra = os.environ.get('DJANGO_CSRF_TRUSTED', '')
+if _csrf_extra:
+    CSRF_TRUSTED_ORIGINS += [o for o in _csrf_extra.split(',') if o]
 
 import os
 MEDIA_URL = '/media/'
